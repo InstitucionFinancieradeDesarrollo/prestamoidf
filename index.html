@@ -1,0 +1,605 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Crédito IDEPRO</title>
+    <meta name="description" content="Información sobre IDEPRO Institución Financiera de Desarrollo en Bolivia. Créditos productivos, microcréditos, financiamiento para emprendedores, requisitos, formularios, trámites y servicios financieros.">
+    <meta name="keywords" content="IDEPRO, IDEPRO Bolivia, Institución Financiera de Desarrollo, créditos Bolivia, microcréditos Bolivia, préstamos IDEPRO, financiamiento emprendedores, créditos productivos, desarrollo financiero, servicios financieros Bolivia, requisitos préstamo IDEPRO, formularios IDEPRO">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="IDEPRO Bolivia">
+
+    <meta property="og:title" content="IDEPRO Institución Financiera de Desarrollo Bolivia">
+    <meta property="og:description" content="Información, requisitos, créditos y servicios financieros de IDEPRO Bolivia.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="miniatura.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IDEPRO Institución Financiera de Desarrollo Bolivia">
+    <meta name="twitter:description" content="Información y servicios financieros relacionados con IDEPRO Bolivia.">
+    <meta name="twitter:image" content="miniatura.jpg">
+    
+    <!-- Ícono de página (favicon) -->
+    <link rel="icon" href="logo.png" type="image/png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        idepro: { primary: '#6b21a8', secondary: '#0d9488' }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .phone-frame { 
+            width: 100%; 
+            max-width: 400px; 
+            margin: auto; 
+            border: 8px solid #333; 
+            border-radius: 40px; 
+            overflow: hidden; 
+            background: white; 
+            min-height: 90vh; 
+            position: relative; 
+        }
+        @media (min-width: 640px) { 
+            .phone-frame { margin-top: 20px; } 
+        }
+        /* Transición suave para el menú */
+        #sidebar { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="phone-frame shadow-2xl flex flex-col relative">
+        
+        <!-- HEADER -->
+        <header class="bg-idepro-primary p-4 flex justify-between items-center text-white">
+            <button id="menu-btn" class="text-2xl font-bold focus:outline-none">☰</button>
+            <div class="text-center">
+                <h1 class="font-bold text-lg leading-none">IDEPRO</h1>
+                <p class="text-[0.60rem] mt-1 font-medium tracking-wide text-white/90">INSTITUCION FINANCIERA DE DESARROLLO BOLIVIA</p>
+            </div>
+            <div class="w-8"></div>
+        </header>
+
+        <!-- MENU LATERAL -->
+        <div id="sidebar" class="absolute top-0 left-0 h-full w-64 bg-white z-50 shadow-2xl p-6 transform -translate-x-full">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="font-bold text-idepro-primary text-xl">Menú</h2>
+                <button id="close-menu" class="text-2xl text-gray-500 focus:outline-none">✕</button>
+            </div>
+            <nav class="space-y-4">
+                <a href="https://www.idepro.com.bo/" class="block text-gray-700 font-medium hover:text-idepro-primary transition-colors">Inicio</a>
+                <a href="https://www.idepro.com.bo/" class="block text-gray-700 font-medium hover:text-idepro-primary transition-colors">Créditos</a>
+                <a href="https://www.idepro.com.bo/ahorros" class="block text-gray-700 font-medium hover:text-idepro-primary transition-colors">Ahorros</a>
+                <a href="https://www.idepro.com.bo/seguros" class="block text-gray-700 font-medium hover:text-idepro-primary transition-colors">Seguros</a>
+                <a href="https://www.idepro.com.bo/promociones" class="block text-gray-700 font-medium hover:text-idepro-primary transition-colors">Promociones</a>
+                <a href="https://www.idepro.com.bo/servicios" class="block text-gray-700 font-medium hover:text-idepro-primary transition-colors">Servicios</a>
+                <a href="https://www.idepro.com.bo/" class="block font-bold text-idepro-secondary border-t pt-4 mt-4 hover:text-idepro-primary transition-colors">App IDEPRO</a>
+            </nav>
+        </div>
+
+        <!-- CONTENIDO -->
+        <main class="flex-1 p-5 pb-10 overflow-y-auto relative">
+            <div class="text-center mb-6">
+                <!-- LOGO MÁS PEQUEÑO: Se cambió w-32 por w-16 -->
+                <img src="logo.png" alt="Logo IDEPRO" onerror="this.src='https://placehold.co/150x150/6b21a8/ffffff?text=IDEPRO'" class="mx-auto mb-4 w-16 h-auto rounded-lg shadow-sm object-contain">
+                <h2 class="text-lg font-bold text-idepro-primary">FORMULARIO DE SOLICITUD DE AYUDA SOCIAL / PRÉSTAMO</h2>
+            </div>
+
+            <!-- MENSAJES DE ESTADO DE ENVÍO -->
+            <div id="status-box" class="hidden mb-4 p-3 rounded text-sm text-center font-semibold"></div>
+
+            <form id="loan-form" class="space-y-5">
+                <!-- I. DATOS DEL SOLICITANTE -->
+                <div class="space-y-3">
+                    <h3 class="text-idepro-secondary font-bold border-b border-idepro-secondary pb-1">I. DATOS DEL SOLICITANTE</h3>
+                    
+                    <input type="text" id="nombre" placeholder="Nombres y Apellidos" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none" required>
+                    
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" id="ci" placeholder="C.I. N°" class="p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none" required>
+                        <select id="expedido" class="p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none bg-white" required>
+                            <option value="">Expedida en...</option>
+                            <option value="LP">La Paz (LP)</option>
+                            <option value="SC">Santa Cruz (SC)</option>
+                            <option value="CB">Cochabamba (CB)</option>
+                            <option value="OR">Oruro (OR)</option>
+                            <option value="PT">Potosí (PT)</option>
+                            <option value="TJ">Tarija (TJ)</option>
+                            <option value="CH">Chuquisaca (CH)</option>
+                            <option value="BE">Beni (BE)</option>
+                            <option value="PD">Pando (PD)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-500 italic mb-1">Fecha de Nacimiento:</label>
+                        <input type="date" id="fecha-nacimiento" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-500 italic mb-1">Estado Civil:</label>
+                        <select id="estado-civil" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none bg-white" required>
+                            <option value="">Seleccione Estado Civil...</option>
+                            <option value="Soltero(a)">Soltero(a)</option>
+                            <option value="Casado(a)">Casado(a)</option>
+                            <option value="Divorciado(a)">Divorciado(a)</option>
+                            <option value="Viudo(a)">Viudo(a)</option>
+                            <option value="Unión Libre">Unión Libre</option>
+                        </select>
+                    </div>
+
+                    <input type="text" id="direccion" placeholder="Dirección Domiciliaria" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none" required>
+                    
+                    <select id="ciudad" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none bg-white" required>
+                        <option value="">Seleccione Ciudad / Localidad...</option>
+                        <option value="La Paz">La Paz</option>
+                        <option value="El Alto">El Alto</option>
+                        <option value="Santa Cruz">Santa Cruz</option>
+                        <option value="Cochabamba">Cochabamba</option>
+                        <option value="Oruro">Oruro</option>
+                        <option value="Sucre">Sucre</option>
+                        <option value="Tarija">Tarija</option>
+                        <option value="Potosí">Potosí</option>
+                        <option value="Trinidad">Trinidad</option>
+                    </select>
+                    
+                    <input type="tel" id="telefono" placeholder="Teléfono / Celular" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none" required>
+                    
+                    <input type="text" id="actividad" placeholder="Actividad / Ocupación" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none" required>
+                    
+                    <input type="text" id="trabajo" placeholder="Lugar de Trabajo" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none">
+                    
+                    <div>
+                        <label class="block text-xs text-gray-500 italic">Carnet Anverso (Foto/PDF):</label>
+                        <input type="file" id="foto-ci-anverso" accept="image/*,application/pdf" class="w-full text-sm p-1 border border-gray-300 rounded bg-white mt-1">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs text-gray-500 italic">Carnet Reverso (Foto/PDF):</label>
+                        <input type="file" id="foto-ci-reverso" accept="image/*,application/pdf" class="w-full text-sm p-1 border border-gray-300 rounded bg-white mt-1">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs text-gray-500 italic">Croquis de Domicilio (Imagen/PDF):</label>
+                        <input type="file" id="foto-croquis" accept="image/*,application/pdf" class="w-full text-sm p-1 border border-gray-300 rounded bg-white mt-1">
+                    </div>
+                </div>
+
+                <!-- II. DATOS DEL CRÉDITO -->
+                <div class="space-y-3">
+                    <h3 class="text-idepro-secondary font-bold border-b border-idepro-secondary pb-1">II. DATOS DEL CRÉDITO</h3>
+                    
+                    <input type="number" id="monto" placeholder="Monto Solicitado (Bs)" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none" required>
+                    
+                    <select id="destino" class="w-full p-2 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none bg-white" required>
+                        <option value="">Destino del Préstamo...</option>
+                        <option value="Capital de Trabajo">Capital de Trabajo</option>
+                        <option value="Compra de Activo Fijo">Compra de Activo Fijo</option>
+                        <option value="Mejora / Construcción de Vivienda">Mejora / Construcción de Vivienda</option>
+                        <option value="Consumo">Consumo</option>
+                        <option value="Agricultura / Ganadería">Agricultura / Ganadería</option>
+                    </select>
+                    
+                    <label class="block text-sm font-semibold mt-2">Plazo Solicitado:</label>
+                    <div class="grid grid-cols-3 gap-2 text-xs">
+                        <label class="border border-gray-300 p-2 rounded text-center cursor-pointer hover:bg-gray-50 transition-colors"><input type="radio" name="plazo" value="4" class="mr-1" required> 4 meses</label>
+                        <label class="border border-gray-300 p-2 rounded text-center cursor-pointer hover:bg-gray-50 transition-colors"><input type="radio" name="plazo" value="6" class="mr-1"> 6 meses</label>
+                        <label class="border border-gray-300 p-2 rounded text-center cursor-pointer hover:bg-gray-50 transition-colors"><input type="radio" name="plazo" value="8" class="mr-1"> 8 meses</label>
+                        <label class="border border-gray-300 p-2 rounded text-center cursor-pointer hover:bg-gray-50 transition-colors"><input type="radio" name="plazo" value="12" class="mr-1"> 12 meses</label>
+                        <label class="border border-gray-300 p-2 rounded text-center cursor-pointer hover:bg-gray-50 transition-colors"><input type="radio" name="plazo" value="18" class="mr-1"> 18 meses</label>
+                        <label class="border border-gray-300 p-2 rounded text-center cursor-pointer hover:bg-gray-50 transition-colors"><input type="radio" name="plazo" value="24" class="mr-1"> 24 meses</label>
+                    </div>
+
+                    <!-- Calculadora -->
+                    <div id="resumen-calculo" class="bg-green-50 p-3 rounded text-sm hidden border border-green-200 mt-3 shadow-inner">
+                        <p class="text-green-800">Interés (1.9% mensual): <span id="calc-interes" class="font-medium">0</span> Bs</p>
+                        <p class="font-bold text-green-900 mt-1">Total a pagar: <span id="calc-total">0</span> Bs</p>
+                    </div>
+                </div>
+
+                <!-- DECLARACIÓN -->
+                <div class="bg-gray-50 p-4 border border-gray-200 rounded shadow-sm">
+                    <h3 class="font-bold mb-2 text-sm text-idepro-primary">Minuta de Préstamo de Dinero y Reconocimiento de Firmas</h3>
+                    <label class="flex items-start space-x-2 text-sm cursor-pointer mt-2">
+                        <input type="checkbox" id="conforme" required class="mt-1"> 
+                        <span class="text-gray-700 leading-tight">Estoy conforme con los términos y condiciones estipulados para este préstamo.</span>
+                    </label>
+                    <input type="text" id="firma" placeholder="Tu nombre completo aquí (Firma digital)" class="w-full p-2 mt-3 border border-gray-300 rounded text-sm focus:ring-2 focus:ring-idepro-primary focus:border-transparent outline-none" required>
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full bg-idepro-secondary hover:bg-teal-700 transition-colors text-white py-3 rounded font-bold shadow-lg mt-4 flex justify-center items-center">
+                    <span id="btn-text">ENVIAR SOLICITUD</span>
+                    <span id="btn-spinner" class="hidden ml-2 inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                </button>
+            </form>
+        </main>
+
+        <!-- OVERLAY DE CARGA -->
+        <div id="loading-overlay" class="hidden fixed inset-0 bg-white/95 z-[9999] flex flex-col items-center justify-center p-6 text-center">
+            <!-- Imagen del logo agregada a la pantalla de espera -->
+            <img src="espera.png" alt="IDEPRO" onerror="this.src='https://placehold.co/150x150/6b21a8/ffffff?text=IDEPRO'" class="w-24 h-auto mb-6 object-contain animate-pulse">
+            
+            <div class="w-16 h-16 border-4 border-idepro-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+            <h3 class="text-xl font-bold text-idepro-primary mb-2">Procesando Solicitud...</h3>
+            <p class="text-sm text-gray-700 max-w-sm mx-auto">Por favor, espere. Estamos subiendo de forma segura sus archivos y guardando su información.</p>
+            
+            <div class="mt-6 bg-red-50 border border-red-200 px-4 py-2 rounded-lg">
+                <p class="text-xs text-red-600 font-bold animate-pulse">⚠️ NO CIERRE ESTA VENTANA ⚠️</p>
+            </div>
+        </div>
+
+        <!-- MODAL ANUNCIO DE ÉXITO -->
+        <div id="success-modal" class="hidden fixed inset-0 bg-black/60 z-[9999] flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl shadow-2xl p-6 text-center max-w-sm w-full transform transition-all border-t-4 border-idepro-secondary">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">¡Solicitud Enviada con Éxito!</h3>
+                <p class="text-sm text-gray-700 mb-5 leading-relaxed">
+                    Recuerda que este es un formulario de préstamo para <br>
+                    <strong class="text-idepro-primary">IDF INSTITUCION FINANCIERA DE DESARROLLO BOLIVIA - PROGRAMA AYUDA SOCIAL - CONTÁCTESE CON SU AGENTE PARA PROCEDER CON SU PRÉSTAMO</strong>.
+                </p>
+                <div id="resumen-final" class="bg-gray-50 border border-gray-200 rounded p-3 mb-5 text-left text-sm text-gray-800 space-y-1">
+                    <!-- El resumen dinámico se insertará aquí -->
+                </div>
+                <button id="close-modal-btn" class="w-full bg-idepro-secondary text-white font-bold py-3 px-4 rounded hover:bg-teal-700 transition-colors shadow">
+                    Entendido
+                </button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="bg-idepro-primary text-white text-center p-3 text-xs z-10 relative">
+            © 2026 IDEPRO IFD - Todos los derechos reservados.
+        </footer>
+
+        <!-- CHATBOT -->
+        <div id="chatbot-container" class="absolute bottom-4 right-4 z-50 flex flex-col items-end">
+            <!-- Ventana del chat -->
+            <div id="chat-window" class="hidden w-72 bg-white rounded-lg shadow-2xl border border-gray-200 mb-2 overflow-hidden flex flex-col transition-all duration-300">
+                <div class="bg-idepro-primary text-white p-3 flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                        <img src="asistente.png" alt="Asistente" onerror="this.src='https://placehold.co/40x40/0d9488/ffffff?text=Bot'" class="w-8 h-8 rounded-full border border-white object-cover">
+                        <span class="font-bold text-sm">Asistente IDEPRO</span>
+                    </div>
+                    <button id="close-chat" class="text-white hover:text-gray-200 focus:outline-none text-lg">✕</button>
+                </div>
+                <div id="chat-body" class="p-3 h-56 overflow-y-auto bg-gray-50 text-sm space-y-3 flex-1">
+                    <!-- Mensaje inicial del bot -->
+                    <div class="flex items-end space-x-2">
+                        <img src="asistente.png" alt="Bot" onerror="this.src='https://placehold.co/30x30/0d9488/ffffff?text=Bot'" class="w-6 h-6 rounded-full object-cover">
+                        <div class="bg-white p-2 rounded-lg rounded-bl-none shadow-sm border border-gray-100 max-w-[80%]">
+                            <p class="text-gray-800">¡Hola! Soy tu asistente virtual. 👋 ¿Tienes alguna duda con el formulario de crédito?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-2 border-t border-gray-200 bg-white flex items-center">
+                    <input type="text" id="chat-input" placeholder="Escribe tu mensaje..." class="flex-1 p-2 text-sm border border-gray-300 rounded-l focus:outline-none focus:ring-1 focus:ring-idepro-primary">
+                    <button id="send-chat" class="bg-idepro-primary text-white px-3 py-2 rounded-r hover:bg-purple-800 transition-colors">
+                        ➤
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botón flotante -->
+            <button id="chatbot-btn" class="w-14 h-14 bg-idepro-primary rounded-full shadow-xl flex items-center justify-center hover:scale-105 transition-transform focus:outline-none border-2 border-white">
+                <img src="asistente.png" alt="Chat" onerror="this.src='https://placehold.co/40x40/6b21a8/ffffff?text=💬'" class="w-12 h-12 rounded-full object-cover">
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // CONFIGURACIÓN DE TU GOOGLE APPS SCRIPT
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDz0wUBzIoI8jAXZe8SOO58gULkoSsd0qX8eurYWc5U49M2jeweu2w3U_lxK-8ERcM/exec";
+
+        // Lógica de menú lateral
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const sidebar = document.getElementById('sidebar');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('-translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+        });
+
+        // Lógica del Chatbot
+        const chatbotBtn = document.getElementById('chatbot-btn');
+        const closeChat = document.getElementById('close-chat');
+        const chatWindow = document.getElementById('chat-window');
+        const sendChatBtn = document.getElementById('send-chat');
+        const chatInput = document.getElementById('chat-input');
+        const chatBody = document.getElementById('chat-body');
+
+        chatbotBtn.addEventListener('click', () => {
+            chatWindow.classList.toggle('hidden');
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWindow.classList.add('hidden');
+        });
+
+        function appendMessage(text, isUser) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = isUser ? 'flex justify-end' : 'flex items-end space-x-2';
+            
+            let content = '';
+            if (isUser) {
+                content = `
+                    <div class="bg-idepro-secondary text-white p-2 rounded-lg rounded-br-none shadow-sm max-w-[80%] text-sm">
+                        <p>${text}</p>
+                    </div>
+                `;
+            } else {
+                content = `
+                    <img src="asistente.png" alt="Bot" onerror="this.src='https://placehold.co/30x30/0d9488/ffffff?text=Bot'" class="w-6 h-6 rounded-full object-cover">
+                    <div class="bg-white p-2 rounded-lg rounded-bl-none shadow-sm border border-gray-100 max-w-[80%] text-sm">
+                        <p class="text-gray-800">${text}</p>
+                    </div>
+                `;
+            }
+            
+            msgDiv.innerHTML = content;
+            chatBody.appendChild(msgDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function handleSendChat() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            
+            appendMessage(text, true);
+            chatInput.value = '';
+
+            setTimeout(() => {
+                appendMessage('Entiendo. Por favor, llena todos tus datos en el formulario y dale a "ENVIAR SOLICITUD". Un asesor evaluará tu perfil y se comunicará contigo.', false);
+            }, 1000);
+        }
+
+        sendChatBtn.addEventListener('click', handleSendChat);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSendChat();
+        });
+
+        // Lógica de la calculadora 1.9% mensual
+        const formInputs = document.querySelectorAll('input');
+        const montoInput = document.getElementById('monto');
+        const interesSpan = document.getElementById('calc-interes');
+        const totalSpan = document.getElementById('calc-total');
+        const resumenDiv = document.getElementById('resumen-calculo');
+
+        // Variables para guardar los valores calculados y usarlos en el resumen final
+        let cuotaMensualCalculada = 0;
+        let totalPagarCalculado = 0;
+
+        formInputs.forEach(el => el.addEventListener('input', () => {
+            const monto = parseFloat(montoInput.value) || 0;
+            const plazoSeleccionado = document.querySelector('input[name="plazo"]:checked');
+            const plazo = plazoSeleccionado ? parseFloat(plazoSeleccionado.value) : 0;
+            
+            if(monto > 0 && plazo > 0) {
+                // Interés total: Monto * 1.9% * meses
+                const interesTotal = monto * 0.019 * plazo;
+                const total = monto + interesTotal;
+                
+                // Cuota mensual aproximada (Total / meses)
+                const cuotaMensual = total / plazo;
+
+                interesSpan.textContent = interesTotal.toFixed(2);
+                totalSpan.textContent = total.toFixed(2);
+                resumenDiv.classList.remove('hidden');
+
+                // Guardar para el resumen
+                cuotaMensualCalculada = cuotaMensual.toFixed(2);
+                totalPagarCalculado = total.toFixed(2);
+
+            } else {
+                resumenDiv.classList.add('hidden');
+            }
+        }));
+
+        // --- NUEVA LÓGICA DE REDIMENSIONAMIENTO DE IMÁGENES ---
+        function resizeImage(file, maxWidth = 1024, maxHeight = 1024) { // Valores aumentados para mejor resolución
+            return new Promise((resolve, reject) => {
+                if (!file) {
+                    resolve({ data: "", name: "", type: "" });
+                    return;
+                }
+
+                if (file.type === 'application/pdf') {
+                    // Si es PDF, usar la conversión base64 normal sin redimensionar
+                    convertFileToBase64(file).then(resolve).catch(reject);
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+                            if (width > maxWidth) {
+                                height *= maxWidth / width;
+                                width = maxWidth;
+                            }
+                        } else {
+                            if (height > maxHeight) {
+                                width *= maxHeight / height;
+                                height = maxHeight;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        // Comprimir a JPEG con calidad 0.8 (buena relación calidad/peso)
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                        const base64Data = dataUrl.split(',')[1];
+                        
+                        resolve({
+                            data: base64Data,
+                            name: file.name, // Mantenemos el nombre original, aunque el tipo cambie internamente
+                            type: 'image/jpeg' 
+                        });
+                    };
+                };
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // Función original mantenida como fallback/para PDFs
+        function convertFileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                if (!file) {
+                    resolve({ data: "", name: "", type: "" });
+                    return;
+                }
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => {
+                    const base64Data = reader.result.split(',')[1];
+                    resolve({
+                        data: base64Data,
+                        name: file.name,
+                        type: file.type
+                    });
+                };
+                reader.onerror = error => reject(error);
+            });
+        }
+        // --------------------------------------------------------
+
+        const form = document.getElementById('loan-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnSpinner = document.getElementById('btn-spinner');
+        const statusBox = document.getElementById('status-box');
+        
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const resumenFinal = document.getElementById('resumen-final');
+
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (APPS_SCRIPT_URL === "REEMPLAZA_CON_TU_URL_DE_APPS_SCRIPT") {
+                statusBox.textContent = "Error: Debes configurar la URL de tu Google Apps Script en el código HTML.";
+                statusBox.className = "mb-4 p-3 rounded text-sm text-center font-semibold bg-red-100 text-red-800 block";
+                return;
+            }
+
+            submitBtn.disabled = true;
+            btnText.textContent = "PROCESANDO SOLICITUD...";
+            btnSpinner.classList.remove('hidden');
+            statusBox.classList.add('hidden');
+            
+            loadingOverlay.classList.remove('hidden');
+
+            try {
+                const fileAnverso = document.getElementById('foto-ci-anverso').files[0];
+                const fileReverso = document.getElementById('foto-ci-reverso').files[0];
+                const fileCroquis = document.getElementById('foto-croquis').files[0];
+
+                // Usar la función de redimensionado en lugar de la conversión simple
+                const [anversoData, reversoData, croquisData] = await Promise.all([
+                    resizeImage(fileAnverso),
+                    resizeImage(fileReverso),
+                    resizeImage(fileCroquis)
+                ]);
+
+                const plazoSeleccionado = document.querySelector('input[name="plazo"]:checked').value;
+                const conforme = document.getElementById('conforme').checked ? "SÍ" : "NO";
+                
+                const nombreCliente = document.getElementById('nombre').value;
+                const ciCliente = document.getElementById('ci').value;
+
+                // Crear el string de resumen para la columna T
+                const resumenParaSheet = `Nombre Completo: ${nombreCliente}\nC.I.: ${ciCliente}\nPagará mensualmente: ${cuotaMensualCalculada} Bs\nTiempo: ${plazoSeleccionado} meses\nTotal a pagar del préstamo: ${totalPagarCalculado} Bs`;
+
+                const formData = {
+                    nombre: nombreCliente,
+                    ci: ciCliente,
+                    expedido: document.getElementById('expedido').value,
+                    fechaNacimiento: document.getElementById('fecha-nacimiento').value,
+                    estadoCivil: document.getElementById('estado-civil').value,
+                    direccion: document.getElementById('direccion').value,
+                    ciudad: document.getElementById('ciudad').value,
+                    telefono: document.getElementById('telefono').value,
+                    actividad: document.getElementById('actividad').value,
+                    trabajo: document.getElementById('trabajo').value || "No especificado",
+                    monto: document.getElementById('monto').value,
+                    destino: document.getElementById('destino').value,
+                    plazo: plazoSeleccionado,
+                    conforme: conforme,
+                    firma: document.getElementById('firma').value,
+                    
+                    // Enviar los datos base64 redimensionados
+                    anversoFile: anversoData.data,
+                    reversoFile: reversoData.data,
+                    croquisFile: croquisData.data,
+                    
+                    // Nuevo campo de resumen
+                    resumen: resumenParaSheet
+                };
+
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                // Preparar y mostrar el resumen en el modal
+                resumenFinal.innerHTML = `
+                    <p><strong>Cliente:</strong> ${nombreCliente}</p>
+                    <p><strong>C.I.:</strong> ${ciCliente}</p>
+                    <p><strong>Cuota Mensual:</strong> ${cuotaMensualCalculada} Bs</p>
+                    <p><strong>Plazo:</strong> ${plazoSeleccionado} meses</p>
+                    <p><strong>Total Préstamo:</strong> ${totalPagarCalculado} Bs</p>
+                `;
+                successModal.classList.remove('hidden');
+                
+                form.reset();
+                resumenDiv.classList.add('hidden');
+
+            } catch (error) {
+                console.error("Error al enviar formulario:", error);
+                statusBox.textContent = "Ocurrió un error al enviar tu solicitud. Inténtalo nuevamente.";
+                statusBox.className = "mb-4 p-3 rounded text-sm text-center font-semibold bg-red-100 text-red-800 block";
+            } finally {
+                loadingOverlay.classList.add('hidden');
+                submitBtn.disabled = false;
+                btnText.textContent = "ENVIAR SOLICITUD";
+                btnSpinner.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
